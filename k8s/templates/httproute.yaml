@@ -14,6 +14,9 @@ spec:
     - group: gateway.networking.x-k8s.io
       kind: XListenerSet
       name: my-homepage
+    - group: gateway.networking.k8s.io
+      kind: ListenerSet
+      name: my-homepage
   rules:
     - backendRefs:
         - group: ""
