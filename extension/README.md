@@ -23,4 +23,3 @@ Recommended visibility: unlisted.
 Suggested short description:
 
 > Uses homepage.romaine.life for new tabs and opens selected homepage links in Chrome tabs.
-

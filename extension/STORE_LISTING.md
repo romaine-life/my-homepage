@@ -34,4 +34,3 @@ The extension is scoped to `homepage.romaine.life` and does not collect data.
 ## Privacy
 
 The extension does not collect, store, transmit, sell, or share user data.
-
