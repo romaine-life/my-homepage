@@ -13,7 +13,7 @@
   },
   "license": "MIT",
   "dependencies": {
-    "@romaine-life/fzt-browser": "0.1.195",
+    "@romaine-life/fzt-browser": "0.1.196",
     "@romaine-life/logline": "0.1.6",
     "express": "^5.2.1"
   },
