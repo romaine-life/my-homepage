@@ -14,7 +14,7 @@
   "license": "MIT",
   "dependencies": {
     "@romaine-life/fzt-browser": "0.1.202",
-    "@romaine-life/logline": "0.1.6",
+    "@romaine-life/logline": "0.1.7",
     "express": "^5.2.1"
   },
   "engines": {
