@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parse } from '@romaine-life/logline';
+import { parse } from '@ordos/logline';
 import { errorText, outside, OUTSIDE_LIMIT } from './log.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));

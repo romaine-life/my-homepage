@@ -80,7 +80,7 @@ Refs enable shared bookmarks across identities. A tree node can be `{ ref: "<ns>
 
 1. Conflict check: `baseVersion` compared against latest version; 409 with `currentTree` + `currentVersion` if mismatch
 2. `stripRefs()` walks the body — nodes tagged `_ref` collapse back to `{ ref: "<treeId>" }` pointers, losing any in-subtree edits
-3. One-tree-per-PUT: edits made inside a resolved `_ref` subtree do NOT propagate to the referenced tree. The UI must issue a separate `PUT /fzt/tree/<refId>` using the captured `_refVersion` as `baseVersion` (tracked in [fzt-frontend#4](https://github.com/romaine-life/fzt-frontend/issues/4))
+3. One-tree-per-PUT: edits made inside a resolved `_ref` subtree do NOT propagate to the referenced tree. The UI must issue a separate `PUT /fzt/tree/<refId>` using the captured `_refVersion` as `baseVersion` (tracked in [fzt-frontend#4](https://forgejo.romaine.life/ordos/fzt-frontend/issues/4))
 
 ### Frontend ref handling
 

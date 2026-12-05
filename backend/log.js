@@ -1,4 +1,4 @@
-// The backend's log: the estate's one log line (romaine-life/logline, AHT-204) on stdout,
+// The backend's log: the estate's one log line (ordos/logline, AHT-204) on stdout,
 // which the cluster ships.
 //
 //   2026-11-26T14:02:11.408-08:00 pid=1 info request method=GET path=/script.js status=200 ms=1
@@ -7,7 +7,7 @@
 // error, a request path, an upstream's answer) goes through `outside` or `errorText`, which
 // mask what looks like a credential and cap it. A session cookie, token or Authorization
 // value is never passed to the log at all.
-import { Logger, redact } from '@romaine-life/logline';
+import { Logger, redact } from '@ordos/logline';
 
 const stdout = Logger.stream(process.stdout);
 
