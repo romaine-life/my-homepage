@@ -1,2 +1,2 @@
 # The image by release tag and digest, rewritten by the suite's pin PR on each release.
-image: romainecr.azurecr.io/my-homepage:v1.0.153@sha256:938a9007ad125a566c50a6a86183fc7b1803cb74e6e86e399925199e23dad0b3
+image: romainecr.azurecr.io/my-homepage:v1.0.154@sha256:91f58967c5806743e9d51e58ff08532a63763752b216883b3379d9ffca6fc68e
