@@ -142,7 +142,7 @@ The legacy slug ids (`nelson-bookmarks`, `nelson-ea-bookmarks`, `nelson-menu`) a
 
 ## fzt Deploy Pipeline
 
-CI comes from pipeline-templates' suites (its `fleet.json` entry). `fzt.wasm`, `fzt-terminal.js`, `fzt-terminal.css` and `fzt-web.js` come from the npm package `@romaine-life/fzt-browser` on Forgejo's registry, pinned exactly in `backend/package.json` and read with CI's sign-in (pipeline-templates `suites/README.md`, npm packages on Forgejo). Each fzt-browser release opens a take-up PR moving the version; merge-queue lands it, and that merge releases a new homepage image with its pin PR.
+CI comes from pipeline-templates' suites (its `fleet.json` entry). `fzt.wasm`, `fzt-terminal.js`, `fzt-terminal.css` and `fzt-web.js` come from the npm package `@romaine-life/fzt-browser` on Forgejo's registry, pinned exactly in `backend/package.json` and read with CI's sign-in (pipeline-templates `suites/README.md`, npm packages on Forgejo). Each fzt-browser release opens a take-up PR moving the version; anvil lands it, and that merge releases a new homepage image with its pin PR.
 
 The image build writes `frontend/version.json` (the homepage's release version, the commit it was built from and the pinned fzt-browser release) so the CI dashboard can see which version is live.
 
