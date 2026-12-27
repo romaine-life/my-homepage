@@ -1,2 +1,2 @@
-# The image by release tag and digest, rewritten by the suite's pin PR on each release.
+# The image by release tag and digest, rewritten by the suite's pin PR on each release. By hand while CI is off (CLAUDE.md).
 image: romainecr.azurecr.io/my-homepage:v1.0.156@sha256:1e539a9d8315ac873936ff37a7d71df43a90145e5ed1bc6043ff880afc6f0a65

@@ -10,6 +10,9 @@ checks), then use PR CI as the container build gate: the web-app suite builds th
 image and runs its `--self-test` on a pull request. Only a merge to `main` publishes,
 pins and deploys an image.
 
+**While CI is off** the image is made by hand and taken to `romainecr`: nelsong6/home-cluster's README, "A web
+image by hand", has the steps (`image/make.sh romaine-life/my-homepage main try` only builds and tests it).
+
 ## Auth
 
 Browser auth is handled by `auth.romaine.life`. A browser that has signed in before shows its saved bookmarks (`cached_bookmarks`) on every load whether or not auth answers: without a session they are read-only, the title bar says so, and `:login` signs in. auth.romaine.life is needed only to sync or edit (it is unreachable on networks whose DNS filter blocks it). A browser with no saved bookmarks and no session sees the normal playground tree with one `Login` leaf that opens `https://auth.romaine.life/sign-in/microsoft?callbackURL=<homepage>`. After the auth redirect returns to homepage, `frontend/auth.js` calls `https://auth.romaine.life/api/auth/token` with `credentials: include` and uses the returned JWT as the Bearer token for `fzt-frontend.home.romaine.life`.
