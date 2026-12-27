@@ -173,7 +173,7 @@ if (["localhost", "127.0.0.1"].includes(location.hostname)) {
           if (isTerminalReady()) loadFzhBookmarks(currentBookmarks);
           if (result.merged) alert("Bookmarks merged with remote changes.");
         } else {
-          showConflictResolutionUI(result.localBookmarks, result.serverBookmarks, result.conflicts);
+          showConflictResolutionUI(result);
         }
       } catch (err) {
         console.error("paste-yaml failed:", err);
@@ -655,11 +655,11 @@ async function saveBookmarksWithConflictHandling(bookmarks) {
       // Conflict detected - attempt auto-merge
       console.log('Conflict detected, attempting merge...', err);
 
-      const mergeResult = attemptMerge(
-        originalBookmarks,
-        bookmarks,
-        err.currentBookmarks
-      );
+      // With nothing read since the page opened there is no common ancestor to merge from,
+      // so the user chooses, and sees what the server said.
+      const mergeResult = lastFetchedVersion == null
+        ? { success: false, conflicts: [], reason: err.message }
+        : attemptMerge(originalBookmarks, bookmarks, err.currentBookmarks);
 
       if (mergeResult.success) {
         // Merge succeeded - update our version and retry save
@@ -679,7 +679,9 @@ async function saveBookmarksWithConflictHandling(bookmarks) {
         return {
           success: false,
           conflicts: mergeResult.conflicts,
+          reason: mergeResult.reason,
           serverBookmarks: err.currentBookmarks,
+          serverVersion: err.currentVersion,
           localBookmarks: bookmarks
         };
       }
@@ -842,12 +844,12 @@ function deepClone(obj) {
 
 // ── Conflict Resolution UI ──────────────────────────────────────
 
-function showConflictResolutionUI(localBookmarks, serverBookmarks, conflicts) {
+function showConflictResolutionUI({ localBookmarks, serverBookmarks, serverVersion, conflicts, reason }) {
   const message = `
 Bookmark sync conflict detected!
 
-Changes were made both here and on another device. Auto-merge failed because:
-${conflicts.map(c => `- ${c.type} conflict at: ${c.path}`).join('\n')}
+${reason || `Changes were made both here and on another device. Auto-merge failed because:
+${conflicts.map(c => `- ${c.type} conflict at: ${c.path}`).join('\n')}`}
 
 Choose which version to keep:
 - "Keep Mine" will save your local changes (and discard remote changes)
@@ -860,14 +862,14 @@ Choose which version to keep:
   if (choice) {
     // User wants to keep their local changes
     // Force save by updating the version to match server (override)
-    confirmForceSave(localBookmarks, serverBookmarks, 'local');
+    confirmForceSave(localBookmarks, serverVersion);
   } else {
     // Show second dialog for other options
     const useRemote = confirm('Use REMOTE changes instead?\n\nOK = Use remote changes\nCancel = Don\'t save anything');
 
     if (useRemote) {
       // Use server's bookmarks
-      lastFetchedVersion = null; // Clear version to accept server's
+      lastFetchedVersion = null; // the old edits may still be open: a save of them is refused and asks again
       currentBookmarks = deepClone(serverBookmarks);
       originalBookmarks = deepClone(serverBookmarks);
       saveCachedBookmarks(serverBookmarks);
@@ -880,17 +882,16 @@ Choose which version to keep:
   }
 }
 
-async function confirmForceSave(localBookmarks, serverBookmarks, choice) {
+async function confirmForceSave(localBookmarks, serverVersion) {
   try {
-    if (choice === 'local') {
-      // Force save local by accepting server's version first, then overwriting
-      lastFetchedVersion = null; // Reset version to force accept
-      await putBookmarks(localBookmarks);
-      saveCachedBookmarks(localBookmarks);
-      currentBookmarks = localBookmarks;
-      renderBookmarks(localBookmarks);
-      alert('Your local changes have been saved. Remote changes were overwritten.');
-    }
+    // Replaces the version the user was just asked about, and no newer one. The server
+    // refuses a save that names none.
+    lastFetchedVersion = serverVersion;
+    await putBookmarks(localBookmarks);
+    saveCachedBookmarks(localBookmarks);
+    currentBookmarks = localBookmarks;
+    renderBookmarks(localBookmarks);
+    alert('Your local changes have been saved. Remote changes were overwritten.');
   } catch (err) {
     console.error('Failed to force save:', err);
     alert('Failed to save your changes. Please try again or contact support.');
@@ -1346,7 +1347,7 @@ async function saveEdits() {
       // Manual conflict resolution required
       saveBtn.disabled = false;
       saveBtn.textContent = "Save";
-      showConflictResolutionUI(result.localBookmarks, result.serverBookmarks, result.conflicts);
+      showConflictResolutionUI(result);
     }
   } catch (err) {
     console.error("Failed to save bookmarks:", err);
